@@ -1,0 +1,533 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0C0F1A;--ink2:#2D3352;--muted:#6B7280;--dim:#9CA3AF;
+  --blue:#1A56DB;--blue2:#2563EB;--blue-soft:#EFF4FF;
+  --surface:#F8FAFF;--card:#FFFFFF;--line:#E5E7EB;
+  --green:#059669;--amber:#D97706;--purple:#7C3AED;--teal:#0D9488;
+  --r:14px;--rs:8px;
+}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:var(--ink);line-height:1.6}
+.serif{font-family:'DM Serif Display',serif}
+
+nav{background:var(--ink);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{color:#fff;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.logo em{color:#60A5FA;font-style:normal}
+.nav-links{display:flex;gap:0;background:rgba(255,255,255,.07);border-radius:var(--rs);overflow:hidden}
+.nav-links a{color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;padding:7px 14px;cursor:pointer;transition:all .15s;font-weight:500}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.1)}
+
+.hero{background:var(--ink);padding:4rem 2rem 0;text-align:center;position:relative;overflow:hidden}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.25);color:#93C5FD;font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:.06em;text-transform:uppercase}
+.pulse{width:7px;height:7px;background:#34D399;border-radius:50%;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(32px,5.5vw,58px);color:#fff;line-height:1.1;margin-bottom:1rem;font-weight:400}
+.hero h1 em{font-style:italic;color:#93C5FD}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.5);max-width:540px;margin:0 auto 2rem;line-height:1.8;font-weight:300}
+.hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.btn-solid{background:var(--blue2);color:#fff;padding:11px 22px;border-radius:var(--rs);font-size:14px;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:background .15s}
+.btn-solid:hover{background:#1D4ED8}
+.btn-ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);padding:11px 22px;border-radius:var(--rs);font-size:14px;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:all .15s}
+.btn-ghost:hover{background:rgba(255,255,255,.13);color:#fff}
+.btn-wa{background:#25D366;color:#fff;padding:11px 22px;border-radius:var(--rs);font-size:14px;font-weight:500;text-decoration:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.btn-wa svg{width:16px;height:16px;fill:#fff}
+
+.hero-strip{display:flex;justify-content:center;border-top:1px solid rgba(255,255,255,.08);margin-top:1rem;flex-wrap:wrap}
+.hero-stat{padding:1.4rem 2.5rem;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.hero-stat:last-child{border-right:none}
+.hero-stat-n{font-size:28px;font-weight:700;color:#fff;line-height:1}
+.hero-stat-l{font-size:11px;color:rgba(255,255,255,.38);margin-top:4px;letter-spacing:.04em}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 2rem}
+.sec{padding:4.5rem 0}
+.sec-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.5rem}
+.sec-h{font-family:'DM Serif Display',serif;font-size:clamp(22px,3.2vw,36px);color:var(--ink);margin-bottom:.5rem;font-weight:400;line-height:1.2}
+.sec-sub{font-size:14px;color:var(--muted);max-width:540px;margin-bottom:2.5rem;line-height:1.75;font-weight:300}
+.divider{height:1px;background:var(--line)}
+
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:2.5rem;align-items:start}
+.about-text p{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:1rem;font-weight:300}
+.note-box{background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--rs);padding:.85rem 1rem;font-size:13px;color:#92400E;line-height:1.6;margin-top:1rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.25rem}
+.pill{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.03em}
+.pill.b{background:var(--blue-soft);color:#1E40AF}
+.pill.g{background:#ECFDF5;color:#065F46}
+.pill.a{background:#FFFBEB;color:#92400E}
+.pill.p{background:#F5F3FF;color:#5B21B6}
+.info-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.info-header{background:var(--ink);padding:1.25rem 1.5rem}
+.info-header-name{font-family:'DM Serif Display',serif;color:#fff;font-size:19px;margin-bottom:2px}
+.info-header-role{color:rgba(255,255,255,.45);font-size:12px;font-weight:300;line-height:1.5}
+.info-rows{padding:.25rem 0}
+.info-row{display:flex;align-items:center;gap:10px;padding:9px 1.25rem;border-bottom:1px solid var(--line)}
+.info-row:last-child{border-bottom:none}
+.info-icon{width:30px;height:30px;background:var(--blue-soft);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-icon svg{width:13px;height:13px;fill:var(--blue)}
+.info-label{font-size:10px;color:var(--dim);display:block;margin-bottom:1px}
+.info-val{font-size:12px;color:var(--ink);font-weight:500}
+.avail{color:var(--green);font-weight:600}
+
+.skills-mega{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.skill-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem}
+.skill-box-head{display:flex;align-items:center;gap:8px;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+.skill-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.skill-dot.b{background:var(--blue)}
+.skill-dot.g{background:var(--green)}
+.skill-dot.a{background:var(--amber)}
+.skill-dot.p{background:var(--purple)}
+.skill-box-title{font-size:13px;font-weight:600;color:var(--ink2)}
+.skill-list{list-style:none}
+.skill-list li{font-size:12px;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;font-weight:300}
+.skill-list li:last-child{border-bottom:none}
+.skill-list li::before{content:'';width:4px;height:4px;background:var(--blue);border-radius:50%;flex-shrink:0}
+
+.why-band{background:var(--ink);padding:3rem 2rem}
+.why-inner{max-width:960px;margin:0 auto}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.why-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:1.25rem}
+.why-icon{font-size:20px;margin-bottom:.75rem}
+.why-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:.4rem}
+.why-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.65;font-weight:300}
+
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.proj-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;display:block;transition:border-color .2s,transform .18s}
+.proj-card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.proj-img{height:130px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.proj-img-inner{font-family:'DM Serif Display',serif;font-size:clamp(13px,2.2vw,20px);color:#fff;text-align:center;padding:1rem;line-height:1.3;position:relative;z-index:1}
+.proj-img-domain{font-family:'DM Sans',sans-serif;font-size:10px;color:rgba(255,255,255,.5);margin-top:4px;font-weight:400;letter-spacing:.04em}
+.proj-img-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;background:rgba(0,0,0,.35);transition:opacity .2s;font-size:11px;font-weight:600;color:#fff;gap:5px;letter-spacing:.04em;z-index:2}
+.proj-card:hover .proj-img-overlay{opacity:1}
+.proj-body{padding:1rem 1.1rem}
+.proj-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.proj-industry{font-size:11px;color:var(--dim);margin-bottom:.6rem;font-weight:300}
+.proj-tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.6rem}
+.badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px}
+.badge.b{background:var(--blue-soft);color:#1E40AF}
+.badge.g{background:#ECFDF5;color:#065F46}
+.badge.a{background:#FFFBEB;color:#92400E}
+.badge.p{background:#F5F3FF;color:#5B21B6}
+.badge.t{background:#F0FDFA;color:#0F766E}
+.proj-desc{font-size:11px;color:var(--muted);line-height:1.65;font-weight:300}
+.proj-result{font-size:11px;font-weight:600;color:var(--green);margin-top:.5rem;display:flex;align-items:center;gap:4px}
+.proj-result::before{content:'';width:5px;height:5px;background:var(--green);border-radius:50%;flex-shrink:0}
+.proj-arrow{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--blue);margin-top:.6rem}
+.proj-arrow svg{width:11px;height:11px;fill:none;stroke:var(--blue);stroke-width:2}
+
+.tl{position:relative;padding-left:24px}
+.tl::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:1.5px;background:var(--line)}
+.tl-item{position:relative;margin-bottom:2rem}
+.tl-dot{position:absolute;left:-20px;top:5px;width:10px;height:10px;background:var(--blue);border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.tl-date{font-size:10px;color:var(--dim);font-weight:500;letter-spacing:.04em;margin-bottom:2px}
+.tl-role{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.tl-co{font-size:12px;color:var(--blue);font-weight:500;margin-bottom:.4rem}
+.tl-desc{font-size:12px;color:var(--muted);line-height:1.75;font-weight:300}
+
+.contact-band{background:var(--ink);padding:4rem 2rem;text-align:center}
+.contact-band h2{font-family:'DM Serif Display',serif;font-size:clamp(22px,3.5vw,38px);color:#fff;margin-bottom:.6rem;font-weight:400}
+.contact-band p{color:rgba(255,255,255,.45);font-size:14px;margin-bottom:2rem;font-weight:300}
+.contact-cards{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.contact-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:1rem 1.25rem;display:flex;align-items:center;gap:10px;min-width:210px}
+.contact-card-icon{width:36px;height:36px;background:rgba(96,165,250,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-card-icon svg{width:15px;height:15px;fill:#93C5FD}
+.contact-card-icon.wa{background:rgba(37,211,102,.15)}
+.contact-card-icon.wa svg{fill:#4ADE80}
+.contact-card-label{font-size:10px;color:rgba(255,255,255,.3);display:block;margin-bottom:2px}
+.contact-card-val{font-size:12px;color:#fff;font-weight:500}
+.cta-row-contact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+footer{background:#060912;padding:1.25rem;text-align:center;font-size:12px;color:rgba(255,255,255,.2)}
+footer span{color:#60A5FA}
+
+@media(max-width:640px){
+  .about-grid,.proj-grid{grid-template-columns:1fr}
+  .hero-stat{border-right:none;border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-links a{padding:7px 10px;font-size:12px}
+}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Zeeshan Mansoor — CMS Developer and Digital Growth Specialist portfolio</h2>
+
+<nav>
+  <div class="logo">Z<em>.</em>Mansoor</div>
+  <div class="nav-links">
+    <a onclick="goTo('about')">About</a>
+    <a onclick="goTo('skills')">Skills</a>
+    <a onclick="goTo('projects')">Work</a>
+    <a onclick="goTo('experience')">Timeline</a>
+    <a onclick="goTo('contact')">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div style="max-width:680px;margin:0 auto;padding-bottom:0">
+    <div class="hero-eyebrow"><span class="pulse"></span> Open to full-time roles · Lahore, Pakistan</div>
+    <h1>CMS Developer &amp;<br><em>Digital Growth Specialist</em></h1>
+    <p class="hero-sub">WordPress · Shopify · On-Page &amp; Technical SEO · Google &amp; Meta Ads · Web Maintenance. Real results delivered for established Pakistani brands.</p>
+    <div class="hero-ctas">
+      <button class="btn-solid" onclick="goTo('projects')">View My Work</button>
+      <a class="btn-wa" href="https://wa.me/927038536"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L.057 23.643a.5.5 0 00.611.611l5.785-1.476A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.83 9.83 0 01-5.022-1.374l-.36-.214-3.733.952.968-3.636-.235-.374A9.848 9.848 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>Chat on WhatsApp</a>
+      <button class="btn-ghost" onclick="goTo('contact')">Contact Info</button>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="hero-stat"><div class="hero-stat-n">100+</div><div class="hero-stat-l">Reference Clients</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">7+</div><div class="hero-stat-l">Years Experience</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">98%</div><div class="hero-stat-l">Satisfaction Rate</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">3++</div><div class="hero-stat-l">Core Specialisms</div></div>
+  </div>
+</div>
+
+<div id="about" class="wrap"><div class="sec">
+  <div class="sec-kicker">About Me</div>
+  <h2 class="sec-h serif">CMS Developer &amp; Digital Growth<br>Specialist Lahore</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a CMS Developer and Digital Growth Specialist with 7+ years of hands-on experience helping businesses build, maintain, and grow their web presence. My work covers the full digital stack from WordPress and Shopify development to on-page SEO, Google &amp; Meta Ads, and web performance optimization.</p>
+      <p>The 10 brands showcased here are a curated sample from a much larger body of work spanning countless client engagements across Pakistan. Each one represents a real, delivered result.</p>
+      <p>A strong creative background in Adobe Suite, motion graphics, and video production means I can support both the technical and visual sides of any digital project.</p>
+      <div class="note-box">The projects shown below are selected reference clients only. My full client history spans many more businesses across Pakistan's retail, healthcare, education, and FMCG sectors.</div>
+      <div class="pill-row">
+        <span class="pill b">WordPress</span><span class="pill b">Shopify</span><span class="pill b">CPanel / Hosting</span>
+        <span class="pill g">On-Page SEO</span><span class="pill g">Technical SEO</span><span class="pill g">Google Business Profile</span>
+        <span class="pill a">Google Ads</span><span class="pill a">Meta Ads</span><span class="pill a">Google Analytics</span>
+        <span class="pill p">Adobe Suite</span><span class="pill p">Lead Generation</span>
+      </div>
+    </div>
+    <div class="info-panel">
+      <div class="info-header">
+        <div class="info-header-name">Zeeshan Mansoor</div>
+        <div class="info-header-role">CMS Developer · Digital Growth Specialist<br>Web Maintenance &amp; SEO</div>
+      </div>
+      <div class="info-rows">
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div><span class="info-label">Location</span><span class="info-val">Punjab Cooperative Housing Society Phase 2 Lahore, Pakistan</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div><span class="info-label">Email</span><span class="info-val">zeeshanmansoorofficial@gmail.com</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L.057 23.643a.5.5 0 00.611.611l5.785-1.476A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.83 9.83 0 01-5.022-1.374l-.36-.214-3.733.952.968-3.636-.235-.374A9.848 9.848 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg></div>
+          <div><span class="info-label">WhatsApp</span><span class="info-val">+92-321-7038536</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+          <div><span class="info-label">Platforms</span><span class="info-val">WordPress · Shopify · Magento</span></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+          <div><span class="info-label">Status</span><span class="info-val avail">Open to full-time roles</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="why-band">
+  <div class="why-inner">
+    <div style="text-align:center;margin-bottom:.25rem">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#60A5FA;margin-bottom:.4rem">Why hire me</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:clamp(20px,3vw,32px);color:#fff;font-weight:400">One specialist. Four capabilities.</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🔧</div>
+        <div class="why-title">I build websites</div>
+        <div class="why-desc">CMS development across WordPress, Shopify, and Magento — from setup and theme customization to plugin management and CPanel hosting.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🐛</div>
+        <div class="why-title">I fix issues</div>
+        <div class="why-desc">Website debugging, performance optimization, plugin conflict resolution, and security fixes — keeping sites fast and stable.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📈</div>
+        <div class="why-title">I optimize for search</div>
+        <div class="why-desc">On-page SEO, technical SEO, keyword research, Google Business Profile, SEO audits, and content optimization to grow organic traffic.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🎯</div>
+        <div class="why-title">I deliver results</div>
+        <div class="why-desc">Google Ads, Meta Ads, lead generation, Google Analytics, and campaign tracking — turning traffic into real business outcomes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:var(--surface)">
+<div id="skills" class="wrap"><div class="sec">
+  <div class="sec-kicker">Skills</div>
+  <h2 class="sec-h serif">Full-stack digital capabilities</h2>
+  <p class="sec-sub">Built through real client work, not just certifications.</p>
+  <div class="skills-mega">
+    <div class="skill-box">
+      <div class="skill-box-head"><div class="skill-dot b"></div><div class="skill-box-title">CMS Development</div></div>
+      <ul class="skill-list">
+        <li>WordPress — themes, plugins, bug fixing</li>
+        <li>Shopify — store setup &amp; customization</li>
+        <li>Magento — basic management &amp; troubleshooting</li>
+        <li>Website debugging &amp; performance optimization</li>
+        <li>CPanel / Hosting management</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <div class="skill-box-head"><div class="skill-dot g"></div><div class="skill-box-title">SEO</div></div>
+      <ul class="skill-list">
+        <li>On-Page &amp; Technical SEO</li>
+        <li>Local SEO</li>
+        <li>Google Business Profile</li>
+        <li>Keyword Research</li>
+        <li>SEO Audits &amp; Optimization</li>
+        <li>Content Optimization</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <div class="skill-box-head"><div class="skill-dot a"></div><div class="skill-box-title">Marketing &amp; Ads</div></div>
+      <ul class="skill-list">
+        <li>Google Ads</li>
+        <li>Meta Ads (Facebook / Instagram)</li>
+        <li>Social Media Marketing</li>
+        <li>Lead Generation Strategies</li>
+        <li>Google Analytics</li>
+        <li>Campaign Performance Tracking</li>
+      </ul>
+    </div>
+    <div class="skill-box">
+      <div class="skill-box-head"><div class="skill-dot p"></div><div class="skill-box-title">Design &amp; Production</div></div>
+      <ul class="skill-list">
+        <li>Adobe Suite (Photoshop, Illustrator, InDesign)</li>
+        <li>Adobe Premiere Pro &amp; After Effects</li>
+        <li>Motion Graphics</li>
+        <li>Social Media Design</li>
+        <li>360° Campaign Execution</li>
+      </ul>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div id="projects" class="wrap"><div class="sec">
+  <div class="sec-kicker">Reference Client Work</div>
+  <h2 class="sec-h serif">Selected from a larger portfolio<br>of client engagements</h2>
+  <p class="sec-sub">These 10 brands are a curated reference sample. Click any card to visit the live website.</p>
+  <div class="proj-grid">
+
+    <a class="proj-card" href="https://homebridge.pk/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1E3A8A,#0F172A)">
+        <div class="proj-img-inner">Homebridge<br><span style="font-size:11px;font-weight:300;font-family:'DM Sans',sans-serif;opacity:.65">by Beaconhouse</span><div class="proj-img-domain">homebridge.pk</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Homebridge by Beaconhouse</div>
+        <div class="proj-industry">Education · A-Level &amp; Hybrid Learning</div>
+        <div class="proj-tags"><span class="badge p">Full Service</span><span class="badge b">Website Debugging </span><span class="badge g">SEO</span></div>
+        <div class="proj-desc">Complete web maintenance, on-page SEO, content management, and full video production service (900+ videos delivered).</div>
+        <div class="proj-result">98% client satisfaction rate</div>
+        <div class="proj-arrow">homebridge.pk <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://www.eklonline.com/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1A3A5C,#0D1B2A)">
+        <div class="proj-img-inner">EKL Online<div class="proj-img-domain">eklonline.com</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">EKL Online</div>
+        <div class="proj-industry">E-Commerce · Online Retail</div>
+        <div class="proj-tags"><span class="badge b">CMS Dev</span><span class="badge b">WordPress</span></div>
+        <div class="proj-desc">Product catalog management, CMS content updates, layout troubleshooting and bug fixing.</div>
+        <div class="proj-result">Improved site speed score to 90+</div>
+        <div class="proj-arrow">eklonline.com <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://marhaba.com.pk/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#065F46,#064E3B)">
+        <div class="proj-img-inner">Marhaba Laboratories<div class="proj-img-domain">marhaba.com.pk</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Marhaba Laboratories</div>
+        <div class="proj-industry">Healthcare · Herbal &amp; Oriental Medicines</div>
+        <div class="proj-tags"><span class="badge g">On-Page SEO</span><span class="badge g">Local SEO</span></div>
+        <div class="proj-desc">On-page &amp; local SEO — meta tags, heading structure, Google Business Profile optimization, image alt text.</div>
+        <div class="proj-result">Increased organic traffic by 30%</div>
+        <div class="proj-arrow">marhaba.com.pk <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://treetcorp.com/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#3B0764,#1C0535)">
+        <div class="proj-img-inner">Treet Corporation<div class="proj-img-domain">treetcorp.com</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Treet Corporation</div>
+        <div class="proj-industry">Manufacturing · FMCG</div>
+        <div class="proj-tags"><span class="badge g">SEO</span><span class="badge g">SEO Audit</span><span class="badge b">Maintenance</span></div>
+        <div class="proj-desc">Full SEO audit, on-page optimizations across corporate pages, routine web maintenance and content updates.</div>
+        <div class="proj-result">Increased organic traffic by 30%</div>
+        <div class="proj-arrow">treetcorp.com <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://cclholding.com/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1E3A8A,#0C1B33)">
+        <div class="proj-img-inner">CCL Holding<div class="proj-img-domain">cclholding.com</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">CCL Holding</div>
+        <div class="proj-industry">Investment · Healthcare &amp; Lifestyle Portfolio</div>
+        <div class="proj-tags"><span class="badge b">SEO</span><span class="badge b">CMS Dev</span><span class="badge b">On-Page SEO</span><span class="badge b"> Link Building</span></div>
+        <div class="proj-desc">WordPress corporate website build custom theme, plugin management, and portfolio page content management.</div>
+        <div class="proj-result">Improved speed score to 90+</div>
+        <div class="proj-arrow">cclholding.com <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://www.homeshopping.pk/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#991B1B,#7C1D1D)">
+        <div class="proj-img-inner">Home Shopping PK<div class="proj-img-domain">homeshopping.pk</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Home Shopping Pakistan</div>
+        <div class="proj-industry">E-Commerce · TV &amp; Online Shopping</div>
+        <div class="proj-tags"><span class="badge g">On-Page SEO</span><span class="badge a">Google Ads</span></div>
+        <div class="proj-desc">On-page SEO across product/category pages. Google Ads campaign setup and performance tracking via Google Analytics.</div>
+        <div class="proj-result">Generated leads via ads campaigns</div>
+        <div class="proj-arrow">homeshopping.pk <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://thehashtag.pk/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#312E81,#1A1A2E)">
+        <div class="proj-img-inner">The Hashtag PK<div class="proj-img-domain">thehashtag.pk</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">The Hashtag PK</div>
+        <div class="proj-industry">Fashion · Shopify E-Commerce</div>
+        <div class="proj-tags"><span class="badge a">Shopify</span><span class="badge a">Meta Ads</span><span class="badge b">CMS</span></div>
+        <div class="proj-desc">Shopify store management, Meta Ads campaigns, product collections, and theme customization.</div>
+        <div class="proj-result">Generated leads via Meta Ads</div>
+        <div class="proj-arrow">thehashtag.pk <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://telemart.pk/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#0369A1,#0B2640)">
+        <div class="proj-img-inner">Telemart Pakistan<div class="proj-img-domain">telemart.pk</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Telemart Pakistan</div>
+        <div class="proj-industry">Electronics · Large-scale E-Commerce</div>
+        <div class="proj-tags"><span class="badge g">SEO</span><span class="badge t">Troubleshooting</span></div>
+        <div class="proj-desc">On-page SEO for product/category pages. CMS and frontend troubleshooting affecting product visibility and indexing.</div>
+        <div class="proj-result">Increased organic traffic by 30%</div>
+        <div class="proj-arrow">telemart.pk <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://priceoye.pk/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#1D4ED8,#0F3460)">
+        <div class="proj-img-inner">PriceOye<div class="proj-img-domain">priceoye.pk</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">PriceOye</div>
+        <div class="proj-industry">Tech · Price Comparison Platform</div>
+        <div class="proj-tags"><span class="badge g">Technical SEO</span><span class="badge g">On-Page SEO</span></div>
+        <div class="proj-desc">Technical and on-page SEO for product comparison pages. Content structure improvements for better crawling and indexing.</div>
+        <div class="proj-result">Improved organic indexing coverage</div>
+        <div class="proj-arrow">priceoye.pk <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+    <a class="proj-card" href="https://nipponpaint.com.pk/" target="_blank">
+      <div class="proj-img" style="background:linear-gradient(135deg,#92400E,#1A0A00)">
+        <div class="proj-img-inner">Nippon Paint Pakistan<div class="proj-img-domain">nipponpaint.com.pk</div></div>
+        <div class="proj-img-overlay"><svg style="width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg> Visit site</div>
+      </div>
+      <div class="proj-body">
+        <div class="proj-name">Nippon Paint Pakistan</div>
+        <div class="proj-industry">Paint &amp; Construction · Premium Brand</div>
+        <div class="proj-tags"><span class="badge b">WordPress</span><span class="badge g">SEO</span><span class="badge a">Google Ads</span></div>
+        <div class="proj-desc">WordPress CMS management, on-page SEO, Google Ads campaigns, and plugin maintenance for a premium brand.</div>
+        <div class="proj-result">Generated leads via Google Ads</div>
+        <div class="proj-arrow">nipponpaint.com.pk <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </a>
+
+  </div>
+</div></div>
+
+<div style="background:var(--surface)">
+<div id="experience" class="wrap"><div class="sec">
+  <div class="sec-kicker">Experience</div>
+  <h2 class="sec-h serif">A decade of web, marketing<br>&amp; creative work</h2>
+  <p class="sec-sub" style="margin-bottom:2.5rem">Every role has added to a stack of real, deliverable skills.</p>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">JAN 2019 — PRESENT</div>
+      <div class="tl-role">CMS Developer &amp; Digital Growth Specialist</div>
+      <div class="tl-co">Freelance PeoplePerHour.com & Lahore, Pakistan</div>
+      <div class="tl-desc">WordPress, Shopify, and Magento CMS development and maintenance for 10+ reference clients and a larger ongoing portfolio. On-page &amp; technical SEO, Google/Meta Ads management, lead generation, Google Analytics, and web performance optimization.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">OCT 2022 — FEB 2023</div>
+      <div class="tl-role">Video Production Coordinator Contract</div>
+      <div class="tl-co">Homebridge by Beaconhouse Lahore</div>
+      <div class="tl-desc">Full video post-production service: 900+ educational and marketing videos delivered. Color correction, audio, motion graphics. 98% satisfaction rate.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">MAR 2016 — DEC 2018</div>
+      <div class="tl-role">Media Marketing &amp; Design Specialist</div>
+      <div class="tl-co">Ideas Marketing &amp; Promotion Lahore</div>
+      <div class="tl-desc">360° campaign design and execution across print, digital, and social. Web content management and campaign asset deployment.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">SEP 2013 — NOV 2015</div>
+      <div class="tl-role">Assistant Design Manager</div>
+      <div class="tl-co">AB Event Lahore</div>
+      <div class="tl-desc">Large scale event campaign management. Print and digital asset delivery under tight deadlines for high-profile brand events.</div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div id="contact" class="contact-band">
+  <div style="max-width:640px;margin:0 auto">
+    <h2 class="serif">Let's work together</h2>
+    <p>Open to full-time roles in CMS Development, Digital Growth, WordPress, or Web Maintenance Lahore &amp; remote.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+        <div><span class="contact-card-label">Email</span><span class="contact-card-val">zeeshanmansoorofficial@gmail.com</span></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L.057 23.643a.5.5 0 00.611.611l5.785-1.476A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.83 9.83 0 01-5.022-1.374l-.36-.214-3.733.952.968-3.636-.235-.374A9.848 9.848 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg></div>
+        <div><span class="contact-card-label">WhatsApp</span><span class="contact-card-val">+92-321-7038536</span></div>
+      </div>
+    </div>
+    <div class="cta-row-contact">
+      <button class="btn-solid" onclick="window.open('mailto:zeeshanmansoorofficial@gmail.com')">Send an email</button>
+      <a class="btn-wa" href="https://wa.me/927038536"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L.057 23.643a.5.5 0 00.611.611l5.785-1.476A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.83 9.83 0 01-5.022-1.374l-.36-.214-3.733.952.968-3.636-.235-.374A9.848 9.848 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>Chat on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<footer>Portfolio of <span>Zeeshan Mansoor</span> · CMS Developer &amp; Digital Growth Specialist · Punjab Cooperative Housing Society Phase 2 Lahore, Pakistan</footer>
+
+
+<script>function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}</script>
